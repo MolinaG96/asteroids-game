@@ -1,125 +1,128 @@
 # Asteroids Game 🚀
 
-Un clon clásico del juego Asteroids construido con Python y Pygame. Controla una nave espacial, destruye asteroides y sobrevive el mayor tiempo posible.
+[![en](https://img.shields.io/badge/lang-en-red.svg)](README.md)
+[![es](https://img.shields.io/badge/lang-es-yellow.svg)](README.es.md)
 
-## 🎮 Descripción
+A classic Asteroids game clone built with Python and Pygame. Control a spaceship, destroy asteroids, and survive as long as possible.
 
-Este proyecto es un juego de asteroides implementado desde cero utilizando programación orientada a objetos. El jugador controla una nave triangular que puede rotar y moverse, disparando proyectiles para destruir asteroides que aparecen desde los bordes de la pantalla.
+## 🎮 Description
 
-### Objetivos del Proyecto
+This project is an asteroids game implemented from scratch using object-oriented programming. The player controls a triangular ship that can rotate and move, shooting projectiles to destroy asteroids that spawn from the edges of the screen.
 
-- Introducción a proyectos Python multi-archivo
-- Práctica con documentación de bibliotecas externas (Pygame)
-- Aplicación práctica de programación orientada a objetos
-- Gestión de colisiones y física simple de juego
+### Project Goals
 
-## 📋 Prerrequisitos
+- Introduction to multi-file Python projects
+- Practice with external library documentation (Pygame)
+- Practical application of object-oriented programming
+- Collision management and simple game physics
 
-- **Python 3.13+** instalado
-- **uv** (gestor de proyectos/paquetes Python)
-- Acceso a una shell Unix-like (bash, zsh)
-- **Para WSL usuarios**: X11 server configurado (WSLg con X11)
+## 📋 Prerequisites
 
-## 🛠️ Instalación
+- **Python 3.13+** installed
+- **uv** (Python project/package manager)
+- Access to a Unix-like shell (bash, zsh)
+- **For WSL users**: X11 server configured (WSLg with X11)
 
-### 1. Clonar o navegar al proyecto
+## 🛠️ Installation
+
+### 1. Clone or navigate to the project
 
 ```bash
 cd asteroids-game
 ```
 
-### 2. Configurar el entorno virtual
+### 2. Set up the virtual environment
 
 ```bash
-# Establecer versión de Python
+# Pin Python version
 uv python pin 3.13
 
-# Crear entorno virtual
+# Create virtual environment
 uv venv
 
-# Activar el entorno virtual
+# Activate the virtual environment
 source .venv/bin/activate
 ```
 
-Deberías ver `(asteroids-game)` al inicio de tu prompt de terminal.
+You should see `(asteroids-game)` at the beginning of your terminal prompt.
 
-### 3. Instalar dependencias
+### 3. Install dependencies
 
 ```bash
 uv add pygame==2.6.1
 ```
 
-### 4. Verificar instalación de Pygame
+### 4. Verify Pygame installation
 
 ```bash
 uv run -m pygame
 ```
 
-Debería mostrar información sobre la versión de Pygame instalada.
+Should display information about the installed Pygame version.
 
-## 🎯 Cómo Jugar
+## 🎯 How to Play
 
-### Ejecutar el juego
+### Run the game
 
 ```bash
 uv run main.py
 ```
 
-### Controles
+### Controls
 
-- **W**: Mover hacia adelante
-- **S**: Mover hacia atrás  
-- **A**: Rotar a la izquierda
-- **D**: Rotar a la derecha
-- **ESPACIO**: Disparar
-- **Cerrar ventana**: Salir del juego
+- **W**: Move forward
+- **S**: Move backward  
+- **A**: Rotate left
+- **D**: Rotate right
+- **SPACE**: Shoot
+- **Close window**: Exit game
 
-### Objetivo
+### Objective
 
-Destruye asteroides disparándoles antes de que colisionen con tu nave. Los asteroides grandes se dividen en asteroides más pequeños cuando los destruyes.
+Destroy asteroids by shooting them before they collide with your ship. Large asteroids split into smaller asteroids when destroyed.
 
-## 🐧 Nota para Usuarios de WSL
+## 🐧 Note for WSL Users
 
-Si estás ejecutando el juego en WSL (Windows Subsystem for Linux), el código incluye configuración específica para X11:
+If you're running the game on WSL (Windows Subsystem for Linux), the code includes specific X11 configuration:
 
 ```python
 os.environ['SDL_VIDEODRIVER'] = 'x11'
 os.environ['DISPLAY'] = ':0'
 ```
 
-Esto es necesario porque Wayland en WSLg tiene bajo rendimiento con aplicaciones gráficas. Si experimentas problemas de rendimiento, asegúrate de que WSLg esté correctamente configurado en tu sistema.
+This is necessary because Wayland on WSLg has poor performance with graphical applications. If you experience performance issues, make sure WSLg is properly configured on your system.
 
-## 📁 Estructura del Proyecto
+## 📁 Project Structure
 
 ```
 asteroids-game/
-├── main.py              # Punto de entrada principal
-├── player.py            # Clase del jugador
-├── asteroid.py          # Clase de asteroides
-├── asteroidfield.py     # Generador de asteroides
-├── shot.py              # Clase de proyectiles
-├── circleshape.py       # Clase base para objetos circulares
-├── constants.py         # Constantes del juego
-├── logger.py            # Sistema de logging
-├── pyproject.toml       # Configuración del proyecto
-└── README.md            # Este archivo
+├── main.py              # Main entry point
+├── player.py            # Player class
+├── asteroid.py          # Asteroid class
+├── asteroidfield.py     # Asteroid spawner
+├── shot.py              # Projectile class
+├── circleshape.py       # Base class for circular objects
+├── constants.py         # Game constants
+├── logger.py            # Logging system
+├── pyproject.toml       # Project configuration
+└── README.md            # This file
 ```
 
-## 🎨 Características
+## 🎨 Features
 
-- ✅ Física de movimiento realista
-- ✅ Sistema de colisiones
-- ✅ Asteroides que se dividen al ser destruidos
-- ✅ Sistema de disparo con cooldown
-- ✅ Generación procedural de asteroides
-- ✅ Logging de eventos del juego
+- ✅ Realistic movement physics
+- ✅ Collision system
+- ✅ Asteroids split when destroyed
+- ✅ Shooting system with cooldown
+- ✅ Procedural asteroid generation
+- ✅ Game event logging
 
-## 🔧 Tecnologías
+## 🔧 Technologies
 
 - **Python 3.13**
 - **Pygame 2.6.1**
-- **uv** para gestión de dependencias
+- **uv** for dependency management
 
-## 📝 Licencia
+## 📝 License
 
-Proyecto educativo - siéntete libre de usar y modificar.
+Educational project - feel free to use and modify.
